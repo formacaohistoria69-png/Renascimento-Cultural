@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Renascimento Cultural</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:25px;
+      color:#333;
+      font-size: 2.2rem;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap:15px;
+      max-width:1200px;
+      margin:0 auto;
+    }
+
+    .botao-caa{
+      background:white;
+      border-radius:16px;
+      overflow:hidden;
+      border:5px solid;
+      cursor:pointer;
+      transition:0.2s;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    }
+
+    .botao-caa:hover{
+      transform:scale(1.03);
+    }
+
+    .botao-caa img{
+      width:100%;
+      aspect-ratio:1/1;
+      object-fit:cover;
+      display:block;
+    }
+
+    .legenda{
+      padding:10px;
+      text-align:center;
+      font-weight:bold;
+      font-size:16px;
+      background:white;
+      color:#222;
+    }
+
+    .btn-index{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-decoration:none;
+      background:#222;
+      color:white;
+      font-size:20px;
+      font-weight:bold;
+      border-radius:16px;
+      min-height:250px;
+      transition:0.3s;
+    }
+
+    .btn-index:hover{
+      background:#444;
+      transform:scale(1.03);
+    }
+
+    @media(max-width:900px){
+      .grid{
+        grid-template-columns: repeat(3,1fr);
+      }
+    }
+
+    @media(max-width:600px){
+      .grid{
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Renascimento Cultural</h1>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <button class="botao-caa" style="border-color:#2ecc71;" onclick="falar('Mona Lisa')">
+      <img src="img (1).png" alt="Mona Lisa">
+      <div class="legenda">Mona Lisa</div>
+    </button>
+
+    <!-- 2 -->
+    <button class="botao-caa" style="border-color:#f39c12;" onclick="falar('Artista Renascentista')">
+      <img src="img (2).png" alt="Artista">
+      <div class="legenda">Artista</div>
+    </button>
+
+    <!-- 3 -->
+    <button class="botao-caa" style="border-color:#3498db;" onclick="falar('Escultura')">
+      <img src="img (3).png" alt="Escultura">
+      <div class="legenda">Escultura</div>
+    </button>
+
+    <!-- 4 -->
+    <button class="botao-caa" style="border-color:#e84393;" onclick="falar('Catedral')">
+      <img src="img (4).png" alt="Catedral">
+      <div class="legenda">Catedral</div>
+    </button>
+
+    <!-- 5 -->
+    <button class="botao-caa" style="border-color:#e67e22;" onclick="falar('Ferramentas')">
+      <img src="img (5).png" alt="Ferramentas">
+      <div class="legenda">Ferramentas</div>
+    </button>
+
+    <!-- 6 -->
+    <button class="botao-caa" style="border-color:#2980b9;" onclick="falar('Imprensa')">
+      <img src="img (6).png" alt="Imprensa">
+      <div class="legenda">Imprensa</div>
+    </button>
+
+    <!-- 7 -->
+    <button class="botao-caa" style="border-color:#00cec9;" onclick="falar('Caravela')">
+      <img src="img (7).png" alt="Caravela">
+      <div class="legenda">Caravela</div>
+    </button>
+
+    <!-- 8 -->
+    <button class="botao-caa" style="border-color:#8e44ad;" onclick="falar('Globo terrestre')">
+      <img src="img (8).png" alt="Globo">
+      <div class="legenda">Globo</div>
+    </button>
+
+    <!-- 9 -->
+    <button class="botao-caa" style="border-color:#f1c40f;" onclick="falar('Pensador')">
+      <img src="img (9).png" alt="Pensador">
+      <div class="legenda">Pensador</div>
+    </button>
+
+    <!-- 10 -->
+    <button class="botao-caa" style="border-color:#3498db;" onclick="falar('Cidade Renascentista')">
+      <img src="img (10).png" alt="Cidade">
+      <div class="legenda">Cidade</div>
+    </button>
+
+    <!-- 11 -->
+    <button class="botao-caa" style="border-color:#fd79a8;" onclick="falar('Anjo')">
+      <img src="img (11).png" alt="Anjo">
+      <div class="legenda">Anjo</div>
+    </button>
+
+    <!-- 12 -->
+    <button class="botao-caa" style="border-color:#27ae60;" onclick="falar('Astronomia')">
+      <img src="img (12).png" alt="Astronomia">
+      <div class="legenda">Astronomia</div>
+    </button>
+
+    <!-- 13 -->
+    <button class="botao-caa" style="border-color:#f1c40f;" onclick="falar('Pena e tinta')">
+      <img src="img (13).png" alt="Pena">
+      <div class="legenda">Pena</div>
+    </button>
+
+    <!-- 14 -->
+    <button class="botao-caa" style="border-color:#9b59b6;" onclick="falar('Papa')">
+      <img src="img (14).png" alt="Papa">
+      <div class="legenda">Papa</div>
+    </button>
+
+    <!-- 15 -->
+    <button class="botao-caa" style="border-color:#2ecc71;" onclick="falar('Música')">
+      <img src="img (15).png" alt="Música">
+      <div class="legenda">Música</div>
+    </button>
+
+    <!-- 16 -->
+    <button class="botao-caa" style="border-color:#f39c12;" onclick="falar('Castelo')">
+      <img src="img (16).png" alt="Castelo">
+      <div class="legenda">Castelo</div>
+    </button>
+
+    <!-- 17 -->
+    <button class="botao-caa" style="border-color:#2980b9;" onclick="falar('Leitura')">
+      <img src="img (17).png" alt="Leitura">
+      <div class="legenda">Leitura</div>
+    </button>
+
+    <!-- 18 -->
+    <button class="botao-caa" style="border-color:#16a085;" onclick="falar('Moedas')">
+      <img src="img (18).png" alt="Moedas">
+      <div class="legenda">Moedas</div>
+    </button>
+
+    <!-- 19 -->
+    <button class="botao-caa" style="border-color:#d4ac0d;" onclick="falar('Coluna')">
+      <img src="img (19).png" alt="Coluna">
+      <div class="legenda">Coluna</div>
+    </button>
+
+    <!-- 20 -->
+    <button class="botao-caa" style="border-color:#e84393;" onclick="falar('Nobreza')">
+      <img src="img (20).png" alt="Nobreza">
+      <div class="legenda">Nobreza</div>
+    </button>
+
+    <!-- 21 -->
+    <button class="botao-caa" style="border-color:#8e44ad;" onclick="falar('Palácio')">
+      <img src="img (21).png" alt="Palácio">
+      <div class="legenda">Palácio</div>
+    </button>
+
+    <!-- 22 -->
+    <button class="botao-caa" style="border-color:#e67e22;" onclick="falar('Criação de Adão')">
+      <img src="img (22).png" alt="Criação de Adão">
+      <div class="legenda">Criação</div>
+    </button>
+
+    <!-- 23 -->
+    <button class="botao-caa" style="border-color:#2980b9;" onclick="falar('Telescópio')">
+      <img src="img (23).png" alt="Telescópio">
+      <div class="legenda">Telescópio</div>
+    </button>
+
+    <!-- 24 -->
+    <button class="botao-caa" style="border-color:#6c5ce7;" onclick="falar('Leonardo da Vinci')">
+      <img src="img (24).png" alt="Leonardo da Vinci">
+      <div class="legenda">Leonardo</div>
+    </button>
+
+    <!-- 25 -->
+    <button class="botao-caa" style="border-color:#00b894;" onclick="falar('Pintura')">
+      <img src="img (25).png" alt="Pintura">
+      <div class="legenda">Pintura</div>
+    </button>
+
+    <!-- BOTÃO EXTRA -->
+    <a href="index.html" class="btn-index">
+      ⬅ Voltar ao Index
+    </a>
+
+  </div>
+
+  <script>
+    function falar(texto){
+      const fala = new SpeechSynthesisUtterance(texto);
+      fala.lang = 'pt-BR';
+      fala.rate = 0.9;
+      speechSynthesis.speak(fala);
+    }
+  </script>
+
+</body>
+</html>

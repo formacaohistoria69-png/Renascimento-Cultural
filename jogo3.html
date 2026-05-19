@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Forca - Renascimento Cultural</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f2f4f7;
+    padding:20px;
+    text-align:center;
+}
+
+h1{
+    color:#222;
+    margin-bottom:10px;
+}
+
+.subtitulo{
+    color:#555;
+    margin-bottom:20px;
+}
+
+.topo{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+
+.card-topo{
+    background:white;
+    padding:15px 25px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+    font-size:20px;
+    font-weight:bold;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.painel{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.imagem{
+    width:100%;
+    max-width:320px;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+.nome-pictograma{
+    font-size:24px;
+    font-weight:bold;
+    color:#333;
+    margin-bottom:10px;
+}
+
+.palavra{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:25px 0;
+}
+
+.letra{
+    width:50px;
+    height:60px;
+    border-bottom:4px solid #333;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    font-weight:bold;
+    color:#222;
+}
+
+.teclado{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.tecla{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:12px;
+    background:#3498db;
+    color:white;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.tecla:hover{
+    transform:scale(1.08);
+}
+
+.tecla:disabled{
+    background:#bbb;
+    cursor:not-allowed;
+}
+
+canvas{
+    background:#fff;
+    border-radius:15px;
+    border:4px solid #222;
+    width:100%;
+    max-width:350px;
+}
+
+.controles{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    border:none;
+    padding:15px 25px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+}
+
+.reiniciar{
+    background:#27ae60;
+}
+
+.index{
+    background:#222;
+}
+
+@media(max-width:900px){
+
+    .container{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Jogo da Forca - Renascimento Cultural</h1>
+
+<p class="subtitulo">
+Descubra a palavra correta observando o pictograma.
+</p>
+
+<div class="topo">
+
+    <div class="card-topo">
+        ⭐ Pontuação: <span id="pontuacao">0</span>
+    </div>
+
+    <div class="card-topo">
+        ❌ Erros: <span id="erros">0</span>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="painel">
+
+        <img id="imagem" class="imagem" src="">
+
+        <div class="nome-pictograma" id="nomePictograma">
+        </div>
+
+        <div class="palavra" id="palavra"></div>
+
+        <div class="teclado" id="teclado"></div>
+
+    </div>
+
+    <div class="painel">
+
+        <canvas id="forca" width="300" height="350"></canvas>
+
+    </div>
+
+</div>
+
+<div class="controles">
+
+    <button class="btn reiniciar" onclick="novaRodada()">
+        🔄 Nova Rodada
+    </button>
+
+    <button class="btn index" onclick="window.location.href='index.html'">
+        ⬅ Voltar ao Index
+    </button>
+
+</div>
+
+<script>
+
+const dados = [
+
+{img:"img (1).png", palavra:"MONALISA"},
+{img:"img (2).png", palavra:"ARTISTA"},
+{img:"img (3).png", palavra:"ESCULTURA"},
+{img:"img (4).png", palavra:"CATEDRAL"},
+{img:"img (5).png", palavra:"FERRAMENTAS"},
+{img:"img (6).png", palavra:"IMPRENSA"},
+{img:"img (7).png", palavra:"CARAVELA"},
+{img:"img (8).png", palavra:"GLOBO"},
+{img:"img (9).png", palavra:"PENSADOR"},
+{img:"img (10).png", palavra:"CIDADE"},
+{img:"img (11).png", palavra:"ANJO"},
+{img:"img (12).png", palavra:"ASTRONOMIA"},
+{img:"img (13).png", palavra:"PENA"},
+{img:"img (14).png", palavra:"PAPA"},
+{img:"img (15).png", palavra:"MUSICA"},
+{img:"img (16).png", palavra:"CASTELO"},
+{img:"img (17).png", palavra:"LEITURA"},
+{img:"img (18).png", palavra:"MOEDAS"},
+{img:"img (19).png", palavra:"COLUNA"},
+{img:"img (20).png", palavra:"NOBREZA"},
+{img:"img (21).png", palavra:"PALACIO"},
+{img:"img (22).png", palavra:"CRIACAO"},
+{img:"img (23).png", palavra:"TELESCOPIO"},
+{img:"img (24).png", palavra:"LEONARDO"},
+{img:"img (25).png", palavra:"PINTURA"}
+
+];
+
+let palavraAtual = "";
+let letrasCorretas = [];
+let erros = 0;
+let pontuacao = 0;
+
+const palavraDiv = document.getElementById("palavra");
+const tecladoDiv = document.getElementById("teclado");
+
+const canvas = document.getElementById("forca");
+const ctx = canvas.getContext("2d");
+
+function falar(texto){
+
+    speechSynthesis.cancel();
+
+    const fala = new SpeechSynthesisUtterance(texto);
+    fala.lang = "pt-BR";
+    fala.rate = 0.9;
+
+    speechSynthesis.speak(fala);
+
+}
+
+function desenharForca(){
+
+    ctx.clearRect(0,0,300,350);
+
+    ctx.lineWidth = 5;
+
+    ctx.beginPath();
+    ctx.moveTo(40,320);
+    ctx.lineTo(220,320);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(80,320);
+    ctx.lineTo(80,40);
+    ctx.lineTo(200,40);
+    ctx.lineTo(200,80);
+    ctx.stroke();
+
+    if(erros > 0){
+
+        ctx.beginPath();
+        ctx.arc(200,100,20,0,Math.PI*2);
+        ctx.stroke();
+
+    }
+
+    if(erros > 1){
+
+        ctx.beginPath();
+        ctx.moveTo(200,120);
+        ctx.lineTo(200,200);
+        ctx.stroke();
+
+    }
+
+    if(erros > 2){
+
+        ctx.beginPath();
+        ctx.moveTo(200,140);
+        ctx.lineTo(160,180);
+        ctx.stroke();
+
+    }
+
+    if(erros > 3){
+
+        ctx.beginPath();
+        ctx.moveTo(200,140);
+        ctx.lineTo(240,180);
+        ctx.stroke();
+
+    }
+
+    if(erros > 4){
+
+        ctx.beginPath();
+        ctx.moveTo(200,200);
+        ctx.lineTo(170,260);
+        ctx.stroke();
+
+    }
+
+    if(erros > 5){
+
+        ctx.beginPath();
+        ctx.moveTo(200,200);
+        ctx.lineTo(230,260);
+        ctx.stroke();
+
+    }
+
+}
+
+function atualizarPalavra(){
+
+    palavraDiv.innerHTML = "";
+
+    palavraAtual.split("").forEach(letra=>{
+
+        const div = document.createElement("div");
+
+        div.className = "letra";
+
+        if(letrasCorretas.includes(letra)){
+
+            div.innerText = letra;
+
+        }else{
+
+            div.innerText = "";
+
+        }
+
+        palavraDiv.appendChild(div);
+
+    });
+
+}
+
+function verificarVitoria(){
+
+    const venceu = palavraAtual
+        .split("")
+        .every(letra => letrasCorretas.includes(letra));
+
+    if(venceu){
+
+        pontuacao += 10;
+
+        document.getElementById("pontuacao").innerText = pontuacao;
+
+        falar("Parabéns! Você acertou");
+
+        setTimeout(()=>{
+
+            novaRodada();
+
+        },2000);
+
+    }
+
+}
+
+function criarTeclado(){
+
+    tecladoDiv.innerHTML = "";
+
+    const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    letras.split("").forEach(letra=>{
+
+        const btn = document.createElement("button");
+
+        btn.className = "tecla";
+
+        btn.innerText = letra;
+
+        btn.onclick = ()=>{
+
+            btn.disabled = true;
+
+            falar(letra);
+
+            if(palavraAtual.includes(letra)){
+
+                letrasCorretas.push(letra);
+
+                atualizarPalavra();
+
+                verificarVitoria();
+
+            }else{
+
+                erros++;
+
+                document.getElementById("erros").innerText = erros;
+
+                desenharForca();
+
+                falar("Errou");
+
+                if(erros >= 6){
+
+                    falar("Fim de jogo");
+
+                    setTimeout(()=>{
+
+                        novaRodada();
+
+                    },2000);
+
+                }
+
+            }
+
+        };
+
+        tecladoDiv.appendChild(btn);
+
+    });
+
+}
+
+function novaRodada(){
+
+    erros = 0;
+
+    letrasCorretas = [];
+
+    document.getElementById("erros").innerText = erros;
+
+    const sorteado = dados[Math.floor(Math.random()*dados.length)];
+
+    palavraAtual = sorteado.palavra;
+
+    document.getElementById("imagem").src = sorteado.img;
+
+    document.getElementById("nomePictograma").innerText = sorteado.palavra;
+
+    atualizarPalavra();
+
+    criarTeclado();
+
+    desenharForca();
+
+    falar(sorteado.palavra);
+
+}
+
+novaRodada();
+
+</script>
+
+</body>
+</html>
